@@ -1,0 +1,103 @@
+<div class="row" style="margin-top: 10vh">
+
+    <div class="modal-content">
+        <form name="categoryForm" class="form-horizontal" enctype="multipart/form-data" ng-submit="edit.addEditPromotion()">
+            <div class="modal-header">
+                <button type="button" class="close-popup" ng-click="$dismiss()" aria-label="Close">
+          <img src="../../../../assets/img/button-close.svg">
+        </button>
+                <h4 class="modal-title" ng-if="edit.item.formTitle == 'Edit'">Edit Promotion</h4>
+                <h4 class="modal-title" ng-if="edit.item.formTitle != 'Edit'">Add Promotion</h4>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <div class="file-upload">
+                            <label for="upload" class="file-upload__label">
+                <div class="image-preview" ng-click="edit.promotionImagePopup()">
+                  <div class="images-parent">
+                    <div class="images-child" ng-if="!edit.image_source && !edit.item.image">
+                      <img style="width: 80px; margin-top: 35px" src="../../../../assets/img/icon-upload-image.svg">
+                      <p>Promotion Image</p>
+                      <P style="font-size: 12px;margin-top: -23px;">335w * 160h recommended size</P>
+                    </div>
+                    <div class="images-child" ng-if="edit.image_source">
+                      <img class="preview-img" ng-src="{{edit.image_source}}">
+                    </div>
+                    <div class="images-child" ng-if="edit.item.image && !edit.image_source">
+                      <img class="preview-img" ng-src="{{edit.item.image}}">
+                    </div>
+                  </div>
+                </div>
+              </label>
+                            <input id="upload" onchange="angular.element(this).scope().showPromotionImagePreview(this);" accept="image/*" class="file-upload__input" type="file" name="file-upload">
+                        </div>
+                        <md-input-container class="material-margin-top">
+                            <label>Promotion Label</label>
+                            <input type="text" id="promotion_label" ng-click="edit.fieldClickedMethod(1);" name="promotion_label" ng-model="edit.item.label" required autofocus>
+                            <div ng-if="(edit.fieldClicked.label) && (edit.item.label == '' || edit.item.label == undefined)">
+                                <p class="error" ng-message="required">This field is required.</p>
+                            </div>
+                        </md-input-container>
+                        <!-- <md-input-container class="material-margin-top">
+              <label>Promotion URL (e.g: http://example.com)</label>
+              <input type="text" id="promotion_url" name="promotion_url" ng-model="edit.item.promotionUrl">
+              <div ng-if="edit.errorUrlTrue">
+                <p class="error" ng-message="required">Please enter valid URL.</p>
+              </div>
+            </md-input-container> -->
+                        <md-input-container class="material-margin-top">
+                            <label>Discount Percentage</label>
+                            <input type="text" id="discount" ng-click="edit.fieldClickedMethod(2);" name="discount" ng-model="edit.item.discountPercentage" required>
+                            <div ng-if="(edit.fieldClicked.discountPercentage) && (edit.item.discountPercentage == '' || edit.item.discountPercentage == undefined)">
+                                <p class="error" ng-message="required">This field is required.</p>
+                            </div>
+                        </md-input-container>
+                        <md-input-container class="material-margin-top">
+                            <label>Start Date</label>
+                            <md-datepicker ng-model="edit.item.startDate" ng-click="edit.fieldClickedMethod(3);" md-min-date="edit.todayDate" md-hide-icons="calendar" required></md-datepicker>
+                            <div ng-if="(edit.fieldClicked.startDate) && (edit.item.startDate == '' || edit.item.startDate == undefined)">
+                                <p class="error" ng-message="required">This field is required.</p>
+                            </div>
+                        </md-input-container>
+                        <md-input-container class="material-margin-top">
+                            <label>End Date</label>
+                            <md-datepicker ng-model="edit.item.endDate" ng-click="edit.fieldClickedMethod(4);" md-min-date="edit.todayDate" md-hide-icons="calendar" required></md-datepicker>
+                            <div ng-if="(edit.fieldClicked.endDate) && (edit.item.endDate == '' || edit.item.endDate == undefined)">
+                                <p class="error" ng-message="required">This field is required.</p>
+                            </div>
+                        </md-input-container>
+                        <!-- <md-input-container class="material-margin-top" style="font-size: 20px;">
+              <label>Cities</label>
+              <md-select ng-model="edit.item.selectedCities" data-md-container-class="selectdemoSelectHeader" multiple>
+                <md-optgroup label="cities">
+                  <md-button class="selectAll-btn" layout-fill value="all" ng-click="edit.checkAllCities()">Select all
+                  </md-button>
+                  <md-option ng-value="city._id" ng-repeat="city in edit.item.cities">{{city.name}}</md-option>
+                </md-optgroup>
+              </md-select>
+            </md-input-container>
+            <md-input-container class="margin-top-42" style="font-size: 20px;">
+              <label>Vendor Types</label>
+              <md-select ng-model="edit.item.selectedMerchants" data-md-container-class="selectdemoSelectHeader"
+                multiple>
+                <md-optgroup label="merchants">
+                  <md-button class="selectAll-btn" layout-fill value="all" ng-click="edit.checkAllMerchant()">Select all
+                  </md-button>
+                  <md-option ng-value="merchant._id" ng-repeat="merchant in edit.item.merchants">{{merchant.name}}
+                  </md-option>
+                </md-optgroup>
+              </md-select>
+            </md-input-container> -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button formnovalidate type="submit" class="btn popupBtn">Save</button>
+            </div>
+
+        </form>
+    </div>
+
+</div>

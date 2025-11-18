@@ -1,0 +1,149 @@
+<div class="widgets">
+    <div class="row">
+        <div class="col-md-12">
+
+            <div ba-panel ba-panel-title="Vendor Profile" ba-panel-class="with-scroll admin-side" ng-init="profile.viewMerchant()">
+
+                <div class="col-md-6" style="display: flex;flex-direction: column;">
+                    <span>Banner Image</span>
+                    <img class="profile-image" width="150" height="150" src="{{profile.merchant.merchantData.image}}" />
+                </div>
+                <div class="col-md-6" style="display: flex;flex-direction: column;">
+                    <span>Logo Image</span>
+                    <img class="profile-image" width="150" height="150" src="{{profile.merchant.merchantData.logoImage || 'https://runnahs.s3.ap-southeast-1.amazonaws.com/general/100X100/1528441673798-profile-avatar-sample.png'}}" />
+                </div>
+                <div class="col-md-12" style="margin-top: 25px;">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <span class="text-info large-text userNameMargin">{{profile.merchant.merchantData.name || 'N/A'}}</span>
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <button class="btn btn-danger btn-custom margin-adjust" ng-if="profile.merchant.merchantData.isBlocked == false && profile.merchant.merchantData.isAdminVerified == true" ng-click="profile.changeMerchantStatus('block')">Block
+                            </button>
+                            <button class="btn btn-success btn-custom margin-adjust" ng-if="profile.merchant.merchantData.isBlocked == true && profile.merchant.merchantData.isAdminVerified === true" ng-click="profile.changeMerchantStatus('unblock')">Unblock
+                            </button>
+                            <button class="btn btn-danger btn-custom margin-adjust" ng-if="profile.merchant.merchantData.isAdminRejected == false && profile.merchant.merchantData.isAdminVerified == false" ng-click="profile.changeMerchantStatus('reject')">Reject
+                            </button>
+                            <button class="btn btn-success btn-custom margin-adjust" ng-if="profile.merchant.merchantData.isAdminVerified === false" ng-click="profile.acceptPercentage('accept')">Accept
+                            </button>
+                            <button class="btn btn-success btn-custom margin-adjust btn-space" ng-if="profile.merchant.merchantData.isBlocked == false && profile.merchant.merchantData.isAdminVerified == true" ng-click="profile.acceptPercentage('percentage')">Update Percentage
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row top10">
+                        <div class="col-md-12">
+                            <span class="text-contact">{{profile.merchant.merchantData.phoneNumber || 'N/A'}},
+                                {{profile.merchant.email || 'N/A'}}</span>
+                        </div>
+                        <div class="col-md-12 top10">
+                            <span class="text-contact text-contact-bold">Vendor Type:</span>
+                            <span>{{profile.merchant.merchantData.merchantTypeId.name || 'N/A'}}</span>
+                        </div>
+                        <div class="col-md-12 top10">
+                            <span class="text-contact text-contact-bold">Vendor Percentage:</span>
+                            <span>{{profile.merchant.merchantData.appChargesPercentage || 'N/A'}}</span>
+                        </div>
+                        <div class="col-md-12 top10">
+                            <span class="text-contact text-contact-bold">Status:</span>
+                            <span class="badge badge-success-custom" ng-if="profile.merchant.merchantData.isBlocked == false && !profile.merchant.merchantData.isAdminRejected && profile.merchant.merchantData.isAdminVerified">
+                                Active
+                            </span>
+                            <span class="badge badge-danger-custom" ng-if="profile.merchant.merchantData.isBlocked == true && !profile.merchant.merchantData.isAdminRejected">
+                                Blocked
+                            </span>
+                            <span class="badge badge-danger-custom" ng-if="profile.merchant.merchantData.isAdminRejected">
+                                Rejected
+                            </span>
+                            <span class="badge badge-danger-custom" ng-if="!profile.merchant.merchantData.isAdminVerified">
+                                Inactive
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div ba-panel ba-panel-title="Details" ba-panel-class="admin-side">
+                <div class="row">
+                    <div class="col-md-6 top10">
+                        <span class="text-contact text-contact-bold">Address:</span>
+                        <span class="text-contact">{{profile.merchant.merchantData.address || 'N/A'}}</span>
+                    </div>
+                    <div class="col-md-6 top10">
+                        <span class="text-contact text-contact-bold">City:</span>
+                        <span class="text-contact">{{profile.merchant.merchantData.cityId.name || 'N/A'}}</span>
+                    </div>
+                    <div class="col-md-6 top10">
+                        <span class="text-contact text-contact-bold">Rating:</span>
+                        <span class="text-contact">{{profile.merchant.merchantData.avgRating || '0'}}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- <div ba-panel ba-panel-title="Business Timing" ba-panel-class="admin-side">
+                <div ng-if="profile.restTiming.customDaysFlag">
+                    <span class="timing-title">Opening Days</span>
+                    <div class="opening-days">
+                        <div class="each-day" ng-repeat="days in profile.restTiming.daysTiming">
+                            <span class="text-contact text-contact-bold">
+                                <i class="fa fa-check" ng-if="days.enabled"></i>
+                                <i class="fa fa-close" ng-if="!days.enabled"></i>
+                            </span>
+                            <span class="text-contact">{{days.day | capitalize}}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" ng-if="!profile.restTiming.customDaysFlag">
+                    <div class="col-md-6 top10">
+                        <span class="text-contact text-contact-bold">Business Opening Timings:</span>
+                        <span class="text-contact">{{profile.restTiming.openingTime.openingTime || 'N/A'}}</span>
+                    </div>
+                    <div class="col-md-6 top10">
+                        <span class="text-contact text-contact-bold">Business Closing Timings:</span>
+                        <span class="text-contact">{{profile.restTiming.openingTime.closingTime || 'N/A'}}</span>
+                    </div>
+                </div>
+
+            </div> -->
+
+            <!-- <div class="row" ng-if="profile.restTiming.customDaysFlag">
+                <div ba-panel ba-panel-title="Custom Day Opening Time" class="col-lg-6" ba-panel-class="admin-side">
+                    <div ng-repeat="days in profile.restTiming.daysTiming" ng-if="days.enabled">
+                        <span class="text-contact text-contact-bold">{{days.day | capitalize}} Opening:</span>
+                        <span class="text-contact">{{days.timings.openingTime || 'N/A'}}</span>
+                    </div>
+                </div>
+
+                <div ba-panel ba-panel-title="Custom Day Timings Closing" class="col-lg-6" ba-panel-class="admin-side">
+                    <div ng-repeat="days in profile.restTiming.daysTiming" ng-if="days.enabled">
+                        <span class="text-contact text-contact-bold">{{days.day | capitalize}} Closing:</span>
+                        <span class="text-contact">{{days.timings.closingTime || 'N/A'}}</span>
+                    </div>
+                </div>
+            </div> -->
+
+
+            <div ba-panel ba-panel-title="Hygiene Certificates" ba-panel-class="admin-side">
+                <div class="row">
+                    <div class="col-md-6 top10">
+                        <div ng-if="!profile.merchant.merchantData.certificates.firstImage || profile.merchant.merchantData.certificates.firstImage == ''">
+                            <span>First Image Not Found.</span>
+                        </div>
+                        <div ng-if="profile.merchant.merchantData.certificates.firstImage && profile.merchant.merchantData.certificates.firstImage !== ''">
+                            <img class="profile-image" width="300" height="300" src="{{profile.merchant.merchantData.certificates.firstImage}}" />
+                        </div>
+                    </div>
+                    <div class="col-md-6 top10">
+                        <div ng-if="!profile.merchant.merchantData.certificates.secoundImage || profile.merchant.merchantData.certificates.secoundImage == ''">
+                            <span>Second Image Not Found.</span>
+                        </div>
+                        <div ng-if="profile.merchant.merchantData.certificates.secoundImage && profile.merchant.merchantData.certificates.secoundImage !== ''">
+                            <img class="profile-image" width="300" height="300" src="{{profile.merchant.merchantData.certificates.secoundImage}}" />
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<div badge-count-socket=""></div>

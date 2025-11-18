@@ -1,0 +1,22 @@
+<div class="modal-content">
+    <form class="form-horizontal" enctype="multipart/form-data" name="" ng-submit="acceptCtrl.acceptPercentageSave(acceptCtrl.percentageData)">
+        <div class="modal-header">
+            <button type="button" class="close" ng-click="$dismiss()" aria-label="Close">
+                <em class="ion-ios-close-empty sn-link-close"></em>
+            </button>
+            <h4 class="modal-title" id="myModalLabel">Add Infinity Percentage</h4>
+        </div>
+        <div class="modal-body">
+            <br>
+            <div class="form-group">
+                <div class="col-sm-12">
+                    <input class="form-control" rows="5" id="percentage" placeholder="percentage" name="percentage" ng-model="acceptCtrl.percentageData.percentage" maxlength="5" minlength="2" style="resize: none" required>
+                </div>
+                <br><br><br>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="submit" class="btn btn-danger">Submit</button>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,50 @@
+<div class="row">
+    <div class="col-lg-12 col-md-12 col-sm-12"
+         ba-panel ba-panel-title="Bank List" ba-panel-class="with-scroll">
+        <div class="col-md-12">
+            <button type="button" class="btn btn-primary save-btn" data-toggle="modal"
+                    ng-click="ctg.addBankListing()"> Add Bank
+            </button>
+        </div>
+        <table class="table table-hover table-custom" st-table="ctg.banks" st-pipe="ctg.getBanks">
+            <thead>
+            <tr>
+                <th>
+                    <input st-search="" ng-model="ctg.search" placeholder="Search" class="input-sm form-control searchText" type="search" maxlength="20"/>
+                </th>
+            </tr>
+            <tr class="black-muted-bg sortable">
+                <th class="table-id">#</th>
+                <th>Banks</th>
+                <th>Country</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tr ng-repeat="item in ctg.banks track by $index">
+                <td class="table-id">{{$index + 1}}</td>
+                <td>{{item.name || 'N/A'}}</td>
+                <td>{{item.country || 'N/A'}}</td>
+                <td class="action-td">
+                    <span class="buttons">
+                        <a class="btn btn-primary detailsBtn gray" ng-click="ctg.editBankListing(item)"> Edit</a>
+                        <a class="btn btn-danger detailsBtn material-margin-15" ng-click="ctg.deleteBank(item)">Delete</a>
+                    </span>
+                </td>
+            </tr>
+            </tbody>
+            <tbody>
+            <tr>
+                <td ng-show="ctg.noUserFound" class="text-center" colspan="7"> No data found. </td>
+            </tr>
+            </tbody>
+            <tfoot>
+            <tr>
+                <td colspan="7" class="text-center">
+                    <div st-pagination="" st-items-by-page="ctg.itemsPerPage"></div>
+                </td>
+            </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+<div badge-count-socket=""></div>

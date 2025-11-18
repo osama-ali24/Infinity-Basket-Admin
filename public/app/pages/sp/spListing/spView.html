@@ -1,0 +1,149 @@
+<ba-sidebar></ba-sidebar>
+<div class="widgets">
+    <div class="row">
+        <div class="col-md-12">
+
+            <div ba-panel ba-panel-title="Driver Profile" ba-panel-class="with-scroll admin-side" ng-init="profile.viewSp()">
+
+                <div class="col-md-2">
+                    <img class="profile-image" width="150" height="150" src="{{profile.sp.spData.profileImage || 'https://s3-us-west-2.amazonaws.com/roadroo/assets/profile-avatar-sample.png'}}" />
+                </div>
+                <div class="col-md-10">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <span class="text-info large-text userNameMargin">{{profile.sp.spData.firstName + " " + profile.sp.spData.lastName || 'N/A'}}</span>
+                        </div>
+                        <div class="col-md-4">
+                            <button class="btn btn-danger btn-custom margin-adjust" ng-if="profile.sp.spData.isBlocked == false && profile.sp.spData.isAdminVerified == true" ng-click="profile.changeSpStatus('block')">Block
+                            </button>
+                            <button class="btn btn-success btn-custom margin-adjust" ng-if="profile.sp.spData.isBlocked == true && profile.sp.spData.isAdminVerified === true" ng-click="profile.changeSpStatus('unblock')">Unblock
+                            </button>
+                            <button class="btn btn-danger btn-custom margin-adjust" ng-if="profile.sp.spData.isAdminRejected == false && profile.sp.spData.isAdminVerified == false" ng-click="profile.changeSpStatus('reject')">Reject
+                            </button>
+                            <button class="btn btn-success btn-custom margin-adjust" ng-if="profile.sp.spData.isAdminVerified === false" ng-click="profile.changeSpStatus('accept')">Accept
+                            </button>
+                            <button class="btn btn-success btn-custom margin-adjust" ng-if="profile.sp.spData.type == 0" ng-click="profile.changeSpStatus('regular')">Regular
+                            </button>
+                            <button class="btn btn-warning btn-custom margin-adjust" ng-if="profile.sp.spData.type == 1" ng-click="profile.changeSpStatus('backup')">Backup
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row top10">
+                        <div class="col-md-12">
+                            <span class="text-contact">{{profile.sp.spData.phoneNumber || 'N/A'}}, {{profile.sp.email || 'N/A'}}</span>
+                        </div>
+                        <div class="col-md-12 top10">
+                            <span class="text-contact text-contact-bold">Device Type:</span>
+                            <span>{{profile.sp.spData.deviceType | uppercase}}</span>
+                        </div>
+                        <div class="col-md-12 top10">
+                            <span class="text-contact text-contact-bold">Status:</span>
+                            <span class="badge badge-success-custom" ng-if="profile.sp.spData.isBlocked == false && !profile.sp.spData.isAdminRejected && profile.sp.spData.isAdminVerified">
+                                Active
+                            </span>
+                            <span class="badge badge-danger-custom" ng-if="profile.sp.spData.isBlocked == true && !profile.sp.spData.isAdminRejected">
+                                Blocked
+                            </span>
+                            <span class="badge badge-danger-custom" ng-if="profile.sp.spData.isAdminRejected">
+                                Rejected
+                            </span>
+                            <span class="badge badge-danger-custom" ng-if="!profile.sp.spData.isAdminVerified">
+                                Inactive
+                            </span>
+                            <span class="badge badge-regular" ng-if="profile.sp.spData.type == 1">
+                                Regular
+                            </span>
+                            <span class="badge badge-backup" ng-if="profile.sp.spData.type == 0">
+                                Backup
+                            </span>
+                            <!--<button class="btn btn-success btn-custom" style="margin-right: 5px; margin-right: 0.3vh"
+                                    ng-click="profile.sendMail()">Send Email
+                            </button>-->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div ba-panel ba-panel-title="Details" ba-panel-class="with-scroll admin-side">
+                <div class="row">
+                    <div class="col-md-6 top10">
+                        <span class="text-contact text-contact-bold">Address:</span>
+                        <span class="text-contact">{{profile.sp.spData.address.streetAddress || 'N/A'}}</span>
+                    </div>
+                    <div class="col-md-6 top10">
+                        <span class="text-contact text-contact-bold">City:</span>
+                        <span class="text-contact">{{profile.sp.spData.address.city || 'N/A'}}</span>
+                    </div>
+                    <div class="col-md-6 top10">
+                        <span class="text-contact text-contact-bold">Province:</span>
+                        <span class="text-contact">{{profile.sp.spData.address.state || 'N/A'}}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div ba-panel ba-panel-title="Vehicle Details" ba-panel-class="admin-side">
+                <div class="row">
+                    <div class="col-md-6 top10">
+                        <span class="text-contact text-contact-bold">Vehicle Type:</span>
+                        <span class="text-contact">{{profile.sp.spData.vehicleType.name || "N/A"}}</span>
+                    </div>
+                    <div class="col-md-6 top10">
+                        <span class="text-contact text-contact-bold">Vehicle Number:</span>
+                        <span class="text-contact">{{profile.sp.spData.vehiclePlateNumber || "N/A"}}</span>
+                    </div>
+                </div>
+            </div>
+            <!-- <div ba-panel ba-panel-title="Bank Details" ba-panel-class="admin-side">
+                <div class="row">
+                    <div class="col-md-6 top10">
+                        <span class="text-contact text-contact-bold">Account Title:</span>
+                        <span class="text-contact">{{profile.sp.spData.bankInfo.accountTitle || "N/A"}}</span>
+                    </div>
+                    <div class="col-md-6 top10">
+                        <span class="text-contact text-contact-bold">Account Number:</span>
+                        <span class="text-contact">{{profile.sp.spData.bankInfo.accountNumber || "N/A"}}</span>
+                    </div>
+
+                    <div class="col-md-6 top10">
+                        <span class="text-contact text-contact-bold">Bank:</span>
+                        <span class="text-contact">{{profile.sp.spData.bankId ? profile.sp.spData.bankId.name : "N/A" || "N/A"}}</span>
+                    </div>
+                </div>
+            </div> -->
+
+            <div class="row">
+                <div class="col-md-12 top10">
+                    <div ba-panel ba-panel-title="Documents" ba-panel-class="admin-side">
+                        <div ba-panel ba-panel-title="License Images" ba-panel-class="admin-side">
+                            <div ng-if="profile.sp.spData.documents.drivingLicenseFront" class="col-md-6">
+                                <a ng-click="profile.displayImagePopup(profile.sp.spData.documents.drivingLicenseFront)">
+                                    <img style="width: 100% !important" class="documents-img" src="{{profile.sp.spData.documents.drivingLicenseFront}}">
+                                </a>
+                            </div>
+                            <div ng-if="profile.sp.spData.documents.drivingLicenseBack" class="col-md-6">
+                                <a ng-click="profile.displayImagePopup(profile.sp.spData.documents.drivingLicenseFront)">
+                                    <img style="width: 100% !important" class="documents-img" src="{{profile.sp.spData.documents.drivingLicenseFront}}">
+                                </a>
+                            </div>
+                            <div class="col-md-12" ng-if="!profile.sp.spData.documents.drivingLicenseFront && !profile.sp.spData.documents.drivingLicenseBack">No License Images Uploaded</div>
+                        </div>
+
+                        <div ba-panel ba-panel-title="Identity Images" ba-panel-class="admin-side">
+                            <div ng-if="profile.sp.spData.documents.identityDocumentFront" class="col-md-6">
+                                <a ng-click="profile.displayImagePopup(profile.sp.spData.documents.identityDocumentFront)">
+                                    <img style="width: 100% !important" class="documents-img" src="{{profile.sp.spData.documents.identityDocumentFront}}">
+                                </a>
+                            </div>
+                            <div ng-if="profile.sp.spData.documents.identityDocumentBack" class="col-md-6">
+                                <a ng-click="profile.displayImagePopup(profile.sp.spData.documents.identityDocumentBack)">
+                                    <img style="width: 100% !important" class="documents-img" src="{{profile.sp.spData.documents.identityDocumentBack}}">
+                                </a>
+                            </div>
+                            <div class="col-md-12" ng-if="!profile.sp.spData.documents.identityDocumentFront && !profile.sp.spData.documents.identityDocumentBack">No Identity Images Uploaded</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div badge-count-socket=""></div>

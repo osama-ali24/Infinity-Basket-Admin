@@ -1,0 +1,61 @@
+<div class="widgets">
+    <div class="row">
+        <div class="col-md-12">
+
+            <div ba-panel ba-panel-title="User Profile" ba-panel-class="with-scroll admin-side" ng-init="profile.viewUser()">
+
+                <div class="col-md-2">
+                    <img class="profile-image" width="150" height="150"
+                         src="{{profile.user.userData.profileImage || 'https://s3-us-west-2.amazonaws.com/roadroo/assets/profile-avatar-sample.png'}}" />
+                </div>
+                <div class="col-md-10">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <span class="text-info large-text userNameMargin">{{profile.user.userData.firstName + " " + profile.user.userData.lastName || 'N/A'}}</span>
+                        </div>
+                        <div class="col-md-4">
+                            <button class="btn btn-danger btn-custom margin-adjust" ng-if="profile.user.userData.isBlocked == false"
+                                    ng-click="profile.changeUserStatus('block')">Block
+                            </button>
+                            <button class="btn btn-success btn-custom margin-adjust" ng-if="profile.user.userData.isBlocked == true"
+                                    ng-click="profile.changeUserStatus('unblock')">Unblock
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row top10">
+                        <div class="col-md-12">
+                            <span class="text-contact">{{profile.user.userData.phoneNumber || 'N/A'}}, {{profile.user.email || 'N/A'}}</span>
+                        </div>
+                        <div class="col-md-12 top10">
+                            <span class="text-contact text-contact-bold">Device Type:</span>
+                            <span>{{profile.user.userData.deviceType | uppercase}}</span>
+                        </div>
+                        <div class="col-md-12 top10">
+                            <span class="text-contact text-contact-bold">Status:</span>
+                            <span class="badge badge-success-custom" ng-if="profile.user.userData.isBlocked == false">
+                                Active
+                            </span>
+                            <span class="badge badge-danger-custom" ng-if="profile.user.userData.isBlocked == true">
+                                Blocked
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 top10">
+            <div ba-panel ba-panel-title="Documents" ba-panel-class="admin-side">
+                    <div ng-if="profile.user.userData.documents.ageVerificationFront" class="col-md-6">
+                        <img class="documents-img" style="width: 100% !important" src="{{profile.user.userData.documents.ageVerificationFront}}">
+                    </div>
+                    <div ng-if="profile.user.userData.documents.ageVerificationBack" class="col-md-6">
+                        <img class="documents-img" style="width: 100% !important" src="{{profile.user.userData.documents.ageVerificationBack}}">
+                    </div>
+                    <div class="col-md-12" ng-if="!profile.user.userData.documents.ageVerificationFront && !profile.user.userData.documents.ageVerificationBack">No Images Uploaded</div>
+            </div>
+        </div>
+    </div>
+</div>
+<div badge-count-socket=""></div>

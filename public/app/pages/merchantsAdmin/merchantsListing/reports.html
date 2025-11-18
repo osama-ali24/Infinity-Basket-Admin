@@ -1,0 +1,84 @@
+<ba-sidebar></ba-sidebar>
+<div class="widgets">
+    <div class="row">
+        <div class="col-md-12">
+            <div ba-panel ba-panel-title="" ba-panel-class="" ng-init="ctg.getSp();">
+                <div>
+                    <div class="row">
+                        <form name="merchantReport" ng-submit="ctg.getReport()">
+                            <div class="form-group">
+                                <div class="col-sm-3">
+                                    <md-input-container class="material-margin-top">
+                                        <label>Vendor Name</label>
+                                        <input type="text" ng-model="ctg.reportParams.spId" class="form-control" typeahead-min-length="0" required uib-typeahead="category as category.merchantData.name for category in ctg.spList() | filter:$viewValue | limitTo:8">
+                                        <div ng-messages="merchantReport.$error.required">
+                                            <p class="error" ng-message="required">This field is required.</p>
+                                        </div>
+                                    </md-input-container>
+                                </div>
+                                <div class="col-sm-3">
+                                    <md-input-container class="material-margin-top">
+                                        <label>Start Date</label>
+                                        <md-datepicker ng-model="ctg.reportParams.startDate" md-hide-icons="calendar" required></md-datepicker>
+                                        <div ng-messages="merchantReport.$error.required">
+                                            <p class="error" ng-message="required">This field is required.</p>
+                                        </div>
+                                    </md-input-container>
+                                </div>
+                                <div class="col-sm-3">
+                                    <md-input-container class="material-margin-top">
+                                        <label>End Date</label>
+                                        <md-datepicker ng-model="ctg.reportParams.endDate" md-hide-icons="calendar" required></md-datepicker>
+                                        <div ng-messages="merchantReport.$error.required">
+                                            <p class="error" ng-message="required">This field is required.</p>
+                                        </div>
+                                    </md-input-container>
+                                </div>
+                                <div class="col-sm-3">
+                                    <span class="buttons">
+                                        <input type="submit" class="btn btn-primary save-btn margin-top-32" style="width: -webkit-fill-available" value="View Report">
+                                    </span>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="row customHeader">
+                                <div class="text-center col-md-1">S.No</div>
+                                <div class="text-center col-md-2">Total Amount(RS)</div>
+                                <div class="text-center col-md-2">Vendor Earnings(RS)</div>
+                                <div class="text-center col-md-3">Order Date/Time</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 customBody">
+                            <div class="row" style="margin-top: 2vh">
+                                <div class="col-md-12" ng-repeat="item in ctg.reports.reports track by $index">
+                                    <div class="row customRow">
+                                        <div class="text-center col-md-1">{{$index + 1}}</div>
+                                        <div class="text-center col-md-2">{{(item.totalEarnings | number:2) || 'N/A'}}</div>
+                                        <div class="text-center col-md-2">{{(item.orderAmount | number:2) || 'N/A'}}</div>
+                                        <div class="text-center col-md-3">{{item.orderDate * 1000 | date: 'MMM d, y h:mm:ss a'}}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div ng-show="ctg.noRecordsFound" class="text-center col-md-12" style="height: 7vh; padding-top: 2vh;"> 0 Records. </div>
+
+                        <div class="col-md-12" ng-hide="ctg.noRecordsFound">
+                            <div class="row customHeader">
+                                <div class="text-center col-md-1"><strong>Total</strong></div>
+                                <div class="text-center col-md-2"><strong>{{ctg.reports.totalAmount | number: 2}}</strong></div>
+                                <div class="text-center col-md-2"><strong>{{ctg.reports.totalEarning | number: 2}}</strong></div>
+                                <div class="text-center col-md-2"><strong></strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div badge-count-socket=""></div>

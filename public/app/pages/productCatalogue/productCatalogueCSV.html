@@ -1,0 +1,48 @@
+<div class="row">
+    <div class="col-lg-12 col-md-12 col-sm-12" ba-panel ba-panel-title="Catalogue Products CSV Listing" ba-panel-class="with-scroll">
+        <div class="col-md-12">
+            <div class="mt-2">
+                <label for="file-upload" class="mb-0 btn btn-primary save-btn" style="padding:8px; background:#efefef; float:right; margin-bottom: 15px;"><i class="fa mr-2 fa-cloud-upload-alt"></i>Upload Csv</label>
+                <input type="file" id="file-upload" name="picture" accept=".csv" onchange="angular.element(this).scope().SelectFile(event);" style="display: none;" />
+            </div>
+        </div>
+
+        <table class="table table-hover table-custom" st-table="listing.csvProducts" st-pipe="listing.getProductsCSVListing">
+            <thead>
+                <tr class="black-muted-bg sortable">
+                    <th class="table-id">#</th>
+                    <th>CSV URL</th>
+                    <th>Is CSV Imported</th>
+                    <th>Is Error Occurred</th>
+                    <th>Error Message</th>
+                    <th>Error On Line Number</th>
+                    <th>Uploaded Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="item in listing.csvProducts track by $index">
+                    <td class="table-id">{{$index + 1}}</td>
+                    <td>{{item.csvUrl}}</td>
+                    <td>{{ item.isImported }}</td>
+                    <td>{{ item.isErrorOccurred }}</td>
+                    <td> {{ item.errorData.errMessage}} </td>
+                    <td> {{ item.errorData.lineNumber}} </td>
+                    <td class="action-td">{{item.createdAt | date : "short" }} </td>
+                </tr>
+            </tbody>
+            <tbody>
+                <tr>
+                    <td ng-show="listing.noUserFound" class="text-center" colspan="9"> No data found. </td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="7" class="text-center">
+                        <div st-pagination="" st-items-by-page="listing.itemsPerPage"></div>
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+<div badge-count-socket=""></div>

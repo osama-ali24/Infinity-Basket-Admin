@@ -1,0 +1,57 @@
+<ba-sidebar></ba-sidebar>
+<div class="row">
+    <div class="col-lg-12 col-md-12 col-sm-12"
+         ba-panel ba-panel-title="Vendor List" ba-panel-class="with-scroll">
+        <div class="col-md-12" ng-if="listing.merchant.length>0">
+            <button type="button" class="btn btn-primary save-btn" data-toggle="modal"
+                    ng-click="listing.exportMerchant('new')"> Export Vendors
+            </button>
+        </div>
+        <table class="table table-hover table-custom" st-table="listing.sp" st-pipe="listing.getNewMerchants">
+            <thead>
+            <tr>
+                <th>
+                    <input st-search="" ng-model="listing.search" placeholder="Search" class="input-sm form-control searchText" type="search" maxlength="20"/>
+                </th>
+            </tr>
+            <tr class="black-muted-bg sortable">
+                <th class="table-id">#</th>
+                <th>Profile Image</th>
+                <th>Vendor Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr ng-repeat="item in listing.merchant track by $index">
+                <td class="table-id">{{$index + 1}}</td>
+                <td>
+                    <img class="profile-image" src="{{item.merchantData.image || 'https://runnahs.s3.ap-southeast-1.amazonaws.com/general/100X100/1528441673798-profile-avatar-sample.png'}}" width="40" height="40" >
+                </td>
+                <td>{{item.merchantData.name || 'N/A'}}</td>
+                <td>{{item.email || 'N/A'}}</td>
+                <td>{{item.merchantData.phoneNumber || 'N/A'}}</td>
+                <td class="action-td">
+                                <span class="buttons">
+                                    <a class="btn btn-primary detailsBtn gray" href="/vendor/{{item._id}}"> Details</a>
+                                </span>
+                </td>
+            </tr>
+            </tbody>
+            <tbody>
+            <tr>
+                <td ng-show="listing.noUserFound" class="text-center" colspan="7"> No data found. </td>
+            </tr>
+            </tbody>
+            <tfoot>
+            <tr>
+                <td colspan="7" class="text-center">
+                    <div st-pagination="" st-items-by-page="listing.itemsPerPage"></div>
+                </td>
+            </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+<div badge-count-socket=""></div>

@@ -1,0 +1,31 @@
+<div class="row">
+    <div class="modal-content">
+        <form class="form-horizontal" enctype="multipart/form-data" name="assignOrderToRider" ng-submit="assign.assigntoBackupDriver(assign.backupDriver);" >
+            <div class="modal-header">
+                <button type="button" class="close" ng-click="$dismiss()" aria-label="Close">
+                    <em class="ion-ios-close-empty sn-link-close"></em>
+                </button>
+                <h4 class="modal-title">Available Drivers</h4>
+            </div>
+
+            <div class="modal-body">
+                <div class="text-center" ng-if="assign.backupDriver.length <= 0 ">
+                    <p>No Backup driver available</p>
+                </div>
+                <md-radio-group ng-model="assign.riderSelected" required ng-if="assign.backupDriver.length > 0">
+                    <md-radio-button ng-repeat="backup in assign.backupDriver" value="{{backup._id}}">{{backup.spData.firstName}} {{backup.spData.lastName}}</md-radio-button>
+                </md-radio-group>
+            </div>
+            <hr>
+            <div class="modal-footer" ng-if="assign.backupDriver.length > 0">
+                <button ng-disabled="assignOrderToRider.$invalid" type="submit" class="btn btn-primary save-btn">Assign</button>
+            </div>
+
+            <div class="modal-footer" ng-if="assign.backupDriver.length <= 0">
+                <button ng-disabled="true" type="submit" class="btn btn-primary save-btn">Assign</button>
+            </div>
+
+        </form>
+    </div>
+
+</div>

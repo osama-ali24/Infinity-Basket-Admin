@@ -1,0 +1,36 @@
+<div class="row">
+    <div class="modal-content">
+        <form mehtod="post" name="user" ng-submit="profile.payPayout()">
+            <div class="modal-header">
+                <button type="button" class="close" ng-click="$dismiss()" aria-label="Close">
+                    <em class="ion-ios-close-empty sn-link-close"></em>
+                </button>
+                <h4 class="modal-title">Payout</h4>
+            </div>
+            <div class="modal-body">
+                <div class="col-lg-12">
+                    <div class="input-group">
+                        <md-input-container class="material-margin-top">
+                            <label>Pick Date</label>
+                            <md-datepicker ng-model="profile.transactionDate" md-max-date="profile.todayDate"
+                                           md-hide-icons="calendar" required></md-datepicker>
+                            <div ng-messages="spReport.$error.required">
+                                <p class="error" ng-message="required">This field is required.</p>
+                            </div>
+                        </md-input-container>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="modal-footer">
+                <div class="col-lg-12">
+                    <div class="input-group">
+                        <input type="submit" class="btn btn-primary pull-right save-btn" value="Submit">
+                    </div>
+                </div>
+            </div>
+
+        </form>
+    </div>
+
+</div>

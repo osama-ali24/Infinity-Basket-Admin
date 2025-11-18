@@ -1,0 +1,102 @@
+<div class="widgets" ng-init="rate.getRates()">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel-settings" ba-panel ba-panel-title="General Settings" ba-panel-class="with-scroll">
+                <div class="horizontal-scroll">
+
+                    <form name="updateRate" ng-submit="rate.updateRate()">
+                        <div class="form-group">
+                            <label for="nearByRadius">Vendor Finding Radius For User in km</label>
+                            <input type="number" class="form-control" id="nearByRadius" placeholder="Near by radius in km" name="charges" ng-model="rate.rate.nearByRadiusInKm" min="1" max="100" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ruppesToDollarConversionRate">Ruppes To Pound Conversion Rate</label>
+                            <input type="number" class="form-control" id="ruppesToDollarConversionRate" placeholder="Near by radius in km" name="ruppesToDollarConversionRate" ng-model="rate.rate.ruppesToDollarConversionRate" min="1" max="500" step="any" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nearByRadius">Delivery Base Charges</label>
+                            <input type="number" class="form-control" id="deliverBaseCharges" placeholder="Delivery Base Charges" name="charges" ng-model="rate.rate.deliverBaseCharges" min="0" max="100" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nearByRadius">Free Delivery Base Amount</label>
+                            <input type="number" class="form-control" id="freeDelivery" placeholder="Free Delivery Amount" name="freeDelivery" ng-model="rate.rate.freeDeliveryBaseAmount" min="100" required>
+                        </div>
+                        <!-- <div class="form-group">
+                            <label for="deliveryCharges">Delivery charges per km</label>
+                            <input type="number" class="form-control" id="deliveryCharges"
+                                placeholder="Delivery charges per km" name="cancelRate"
+                                ng-model="rate.rate.deliveryChargesPerKm" min="1" max="100" required>
+                        </div> -->
+                        <div class="form-group">
+                            <label for="orderRadius">Driver Finding Radius in km</label>
+                            <input type="number" class="form-control" id="orderRadius" placeholder="Allow Order Radius in Km" name="cancelRate" ng-model="rate.rate.orderRadiusInKm" min="1" max="100" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="orderRadius">Driver Percentage</label>
+                            <input type="number" class="form-control" id="driverPercentage" placeholder="Driver Percentage" name="cancelRate" ng-model="rate.rate.driverPercentage" min="1" max="100" required>
+                        </div>
+                        <!-- <div class="form-group">
+                            <label for="orderRadius">Vat Charges</label>
+                            <input type="number" class="form-control" id="vatCharges" placeholder="Vat Charges" name="cancelRate" ng-model="rate.rate.vatCharges" min="0" max="100" required>
+                        </div> -->
+                        <div class="form-group">
+                            <label for="minTimeOutSeconds">Allow Order Time out in Seconds for Driver</label>
+                            <input type="number" class="form-control" id="minTimeOutSeconds" placeholder="Allow Order Time out in Seconds for Driver" name="timeOut" ng-model="rate.rate.orderTimeoutInSeconds" min="1" max="" required>
+                            <span class="error" ng-show="rate.timeErrorSec">This should be at least 15 seconds</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="minTimeOutSeconds">Allow Order Time out in Minutes for Vendors</label>
+                            <input type="number" class="form-control" id="merchantOrderTimeoutInMins" placeholder="Allow Order Time out in Minutes for Merchant" name="merchantOrderTimeoutInMins" ng-model="rate.rate.merchantOrderTimeoutInMins" min="1" max="" required>
+                            <span class="error" ng-show="rate.timeErrorMin">This should be at least 5 minutes</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="adminNotificationTime">Admin Notification Time</label>
+                            <input type="number" class="form-control" id="adminNotificationTime" placeholder="Admin Notification Time" name="adminNotificationTime" ng-model="rate.rate.adminNotificationTime" min="1" max="" required>
+                            <span class="error" ng-show="rate.adminNotificationTime">This should be at least 1
+                                minute</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="pendingJobRejectionTime">Pending Order Rejection Time </label>
+                            <input type="number" class="form-control" id="pendingJobRejectionTime" placeholder="Pending Order Rejection Time" name="pendingJobRejectionTime" ng-model="rate.rate.pendingJobRejectionTime" min="1" max="" required>
+                            <span class="error" ng-show="rate.pendingJobRejectionTime">This should be at least 5
+                                minutes</span>
+                        </div>
+                        <!-- <div class="form-group">
+                            <label for="cancelRate">Helpline Number</label>
+                            <input type="text" class="form-control" id="cancelRate" placeholder="Helpline Number"
+                                name="helpline" ng-model="rate.rate.helplineNumber" required>
+                        </div> -->
+                        <div class="form-group">
+                            <label for="ageRestrict">Age For Product Restriction</label>
+                            <input type="number" class="form-control" id="ageRestrict" placeholder="Age For Product Restriction" name="ageRestrict" ng-model="rate.rate.ageForProductRestriction" min="1" max="130" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Age Restriction Details</label>
+                            <textarea class="form-control" id="age" placeholder="Age Restriction Details" name="helpline" ng-model="rate.rate.ageRestrictionText" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary save-btn">Update
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div ng-init="rate.getIdentityDocs()" class="panel-settings" ba-panel ba-panel-title="Identity Document Types" ba-panel-class="with-scroll">
+                <button ng-click="rate.addTypePopup()" ng-if="rate.identity.length <= 9" class="btn btn-primary save-btn panel-btn">Add Type</button>
+                <div class="horizontal-scroll">
+                    <form name="updateRate" ng-submit="rate.updateIdentityType()">
+                        <div class="form-group" ng-repeat="(key, identity) in rate.identity track by $index">
+                            <label for="doc1">Identity Document {{key+1}}</label>
+                            <input type="text" class="form-control" id="doc{{key+1}}" name="doc{{key+1}}" ng-model="identity.name" required>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary save-btn">Update
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div badge-count-socket=""></div>

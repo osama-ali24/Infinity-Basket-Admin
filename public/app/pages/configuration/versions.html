@@ -1,0 +1,83 @@
+<div class="row">
+    <div class="col-lg-12 col-md-12 col-sm-12 merchant-setting"
+         ba-panel ba-panel-title="Version Control - Android" ba-panel-class="with-scroll">
+        <table class="table table-hover table-custom" st-table="rate.androidVersions" st-pipe="rate.getAndroidVersions">
+            <thead>
+            <tr class="black-muted-bg sortable">
+                <th class="table-id">#</th>
+                <th>App Link</th>
+                <th>App Type</th>
+                <th>Version</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr ng-repeat="item in rate.androidVersions track by $index" ng-if="item.appType == 1 || item.appType == 2">
+                <td class="table-id">{{$index + 1}}</td>
+                <td>{{item.appLink || 'N/A'}}</td>
+                <td ng-if="item.appType === 1">User</td>
+                <td ng-if="item.appType === 2">Driver</td>
+                <td>{{item.appVersion || 'N/A'}}</td>
+                <td class="action-td">
+                    <span class="buttons">
+                        <a class="btn btn-primary detailsBtn gray" ng-click="rate.editAndroidVersion(item)"> Edit</a>
+                    </span>
+                </td>
+            </tr>
+            </tbody>
+            <tbody>
+            <tr>
+                <td ng-show="rate.noUserFound" class="text-center" colspan="7"> No data found. </td>
+            </tr>
+            </tbody>
+            <tfoot>
+            <tr>
+                <td colspan="7" class="text-center">
+                    <div st-pagination="" st-items-by-page="rate.itemsPerPage"></div>
+                </td>
+            </tr>
+            </tfoot>
+        </table>
+    </div>
+    <div class="col-lg-12 col-md-12 col-sm-12 merchant-setting"
+         ba-panel ba-panel-title="Version Control - iOS" ba-panel-class="with-scroll">
+        <table class="table table-hover table-custom" st-table="rate.iOSVersions" st-pipe="rate.getiOSVersions">
+            <thead>
+            <tr class="black-muted-bg sortable">
+                <th class="table-id">#</th>
+                <th>App Link</th>
+                <th>App Type</th>
+                <th>Version</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr ng-repeat="item in rate.iOSVersions track by $index" ng-if="item.appType == 1 || item.appType == 2">
+                <td class="table-id">{{$index + 1}}</td>
+                <td>{{item.appLink || 'N/A'}}</td>
+                <td ng-if="item.appType === 1">User</td>
+                <td ng-if="item.appType === 2">Driver</td>
+                <td>{{item.appVersion || 'N/A'}}</td>
+                <td class="action-td">
+                    <span class="buttons">
+                        <a class="btn btn-primary detailsBtn gray" ng-click="rate.editiOSVersion(item)"> Edit</a>
+                    </span>
+                </td>
+            </tr>
+            </tbody>
+            <tbody>
+            <tr>
+                <td ng-show="rate.noUserFound" class="text-center" colspan="7"> No data found. </td>
+            </tr>
+            </tbody>
+            <tfoot>
+            <tr>
+                <td colspan="7" class="text-center">
+                    <div st-pagination="" st-items-by-page="rate.itemsPerPage"></div>
+                </td>
+            </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+<div badge-count-socket=""></div>

@@ -1,0 +1,108 @@
+<div class="widgets">
+    <div class="row">
+        <div class="col-md-12">
+
+            <div class="merchant-setting" ba-panel ba-panel-title="{{profile.payoutPeriod.pageTitle}}" ba-panel-class="with-scroll" ng-init="profile.viewPayoutDetails()">
+
+                <div class="row">
+                    <div class="col-md-6 top10">
+                        <span class="text-contact text-contact-bold">{{profile.payoutPeriod.pageTitle}}:</span>
+                        <span class="text-contact">
+                            {{ profile.payoutPeriod.accountDetail.name }}
+                        </span>
+                    </div>
+                    <div class="col-md-6 top10">
+                        <span class="text-contact text-contact-bold">Payout Period:</span>
+                        <span class="text-contact">{{profile.payoutPeriod.startWeek * 1000 | date}}</span>
+                        <span class="text-contact">{{" "+"To"+" "}}</span>
+                        <span class="text-contact">{{profile.payoutPeriod.endWeek * 1000 | date}}</span>
+                    </div>
+                    <div class="col-md-6 top10">
+                        <span class="text-contact text-contact-bold">Account Number:</span>
+                        <span class="text-contact">{{profile.payoutPeriod.accountDetail.accountNumber || 'N/A'}}</span>
+                    </div>
+                    <div class="col-md-6 top10">
+                        <span class="text-contact text-contact-bold">Account Title:</span>
+                        <span class="text-contact">{{profile.payoutPeriod.accountDetail.accountTitle || 'N/A'}}</span>
+                    </div>
+                    <div class="col-md-6 top10">
+                        <span class="text-contact text-contact-bold">Bank Name:</span>
+                        <span class="text-contact" ng-if="profile.bankInfo.name && profile.bankInfo.country">{{profile.bankInfo.name}}, {{profile.bankInfo.country}}</span>
+                        <span class="text-contact" ng-if="!profile.bankInfo.name && !profile.bankInfo.country">N/A</span>
+                    </div>
+                    <!-- <div class="col-md-6 top10">
+                        <span class="text-contact text-contact-bold">Transaction Date:</span>
+                        <span class="text-contact">{{profile.payoutPeriod.transactionDetail.transactionDate ? (profile.payoutPeriod.transactionDetail.transactionDate * 1000 | date) : 'N/A'}}</span>
+                    </div> -->
+                    <div class="col-md-6 top10">
+                        <span class="text-contact text-contact-bold" style="float: left;">Payout Status:</span>
+                        <span class="text-contact" ng-if="profile.payoutPeriod.pageTitle == 'Merchant'">Paid</span>
+                        <div ng-if="profile.payoutPeriod.pageTitle == 'Driver'">
+                            <span class="text-contact" ng-if="!profile.payoutPeriod.transactionDetail.status">Pending</span>
+                            <span class="text-contact" ng-if="profile.payoutPeriod.transactionDetail.status">Paid</span>
+                            <button class="btn btn-primary pull-right save-btn" style="width: 15vh;" ng-if="!profile.payoutPeriod.transactionDetail.status" ng-click="profile.createPayout()">Pay
+                            </button>
+                        </div>
+                    </div>
+
+
+                </div>
+
+            </div>
+
+            <div ba-panel ba-panel-title="Transaction Details">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="row customHeader">
+                            <div class="text-center col-md-1"><strong>{{profile.payoutPeriod.pageTitle}}</strong></div>
+                            <div class="text-center col-md-1"><strong>Phone</strong></div>
+                            <div class="text-center col-md-2"><strong>Email</strong></div>
+                            <div class="text-center col-md-1"><strong>Source</strong></div>
+                            <div class="text-center col-md-1"><strong>Order Id</strong></div>
+                            <div class="text-center col-md-1"><strong>Order Date</strong></div>
+                            <div class="text-center col-md-1"><strong>Order Amount</strong></div>
+                            <div class="text-center col-md-1"><strong>{{profile.payoutPeriod.pageTitle}} Earnings</strong></div>
+                            <div class="text-center col-md-1"><strong>VAT Charges</strong></div>
+                            <div class="text-center col-md-1"><strong>OnDemand-Delivery Charges</strong></div>
+                            <div class="text-center col-md-1"><strong>Action</strong></div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 customBody">
+                        <div class="row" style="margin-top: 2vh">
+                            <div class="col-md-12" ng-repeat="item in profile.details track by $index">
+                                <div class="row customRow" style="height: auto; min-height: 6vh">
+                                    <div class="text-center col-md-1">{{item.accountDetail.name || 'N/A'}}</div>
+                                    <div class="text-center col-md-1">{{item.accountDetail.phoneNumber || 'N/A'}}</div>
+                                    <div class="text-center col-md-2">{{item.email || 'N/A'}}</div>
+                                    <div class="text-center col-md-1">{{item.paymentMethod === 1 ? 'Cash' : 'Card' || 'N/A'}}</div>
+                                    <div class="text-center col-md-1">{{item.orderId || 'N/A'}}</div>
+                                    <div class="text-center col-md-1">{{(item.orderDate * 1000 | date) || 'N/A'}}</div>
+                                    <div class="text-center col-md-1">RS{{(item.earnings.orderAmount | number:2) || 'N/A'}}</div>
+                                    <div class="text-center col-md-1">RS{{( (profile.payoutPeriod.userType === 'sp') ? item.earnings.deliveryAmount : (item.earnings.orderAmount - item.earnings.appChargesAmount)| number:2) || 'N/A'}}</div>
+                                    <div class="text-center col-md-1">RS{{(item.earnings.vatCharges | number:2) || 'N/A'}}</div>
+                                    <div class="text-center col-md-1">RS{{ (profile.payoutPeriod.userType === 'sp') ? (item.earnings.appChargesAmount | number:2) : (item.earnings.appChargesAmount + item.earnings.driverAppChargesAmount| number:2 ) || 'N/A'}}</div>
+                                    <div class="text-center col-md-1"><a href="/order/{{item._id}}"> Details</a></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="row customHeader">
+                            <div class="text-center col-md-1"><strong>Total</strong></div>
+                            <div class="text-center col-md-6"></div>
+                        <div class="text-center col-md-1"><strong>RS;{{profile.totalOrderAmount | number:2}}</strong></div>
+                        <div class="text-center col-md-1"><strong>RS;{{profile.totalPayable | number:2}}</strong></div>
+                        <div class="text-center col-md-1"><strong>RS;{{profile.totalVATAmount | number:2}}</strong></div>
+                        <div class="text-center col-md-1"><strong>RS;{{profile.totalAppCharges | number:2}}</strong></div>
+                        <div class="text-center col-md-1"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+</div>
+</div>

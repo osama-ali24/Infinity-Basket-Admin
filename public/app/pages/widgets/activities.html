@@ -1,0 +1,12 @@
+<li class="item-recent-activity" style="cursor: pointer;" ng-repeat="activity in activities">
+    <a ng-click="goToOrder(activity)">
+        <div class="pull-right">
+            <p><b>{{activity.merchant}}</b></p>
+            <span ng-if="activity.orderStatus == 13">received an unassigned order</span>
+            <div class="activity-time">{{activity.time}}</div>
+        </div>
+    </a>
+</li>
+<li class="no-notifications" ng-if="activities.length <= 0">
+    <p>No Recent Notification Received</p>
+</li>

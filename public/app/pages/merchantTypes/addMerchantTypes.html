@@ -1,0 +1,75 @@
+<div class="row">
+    <div class="modal-content">
+        <form class="form-horizontal" enctype="multipart/form-data" name="addEdit.addEditCtrlForm"
+            ng-submit="addEdit.addMerchantType(addEdit.merchantTypes);">
+            <div class="modal-header">
+                <button type="button" class="close" ng-click="$dismiss()" aria-label="Close">
+                    <em class="ion-ios-close-empty sn-link-close"></em>
+                </button>
+                <h4 class="modal-title">Add Vendor Type</h4>
+            </div>
+            <div class="file-upload">
+                <label for="upload" class="file-upload__label rowTopCustom custom-margin">
+                    <div class="image-preview" ng-click="addEdit.categoryImagePopup()">
+                        <div class="images-parent">
+                            <div class="images-child" ng-if="!addEdit.image_source && !addEdit.merchantTypes.image">
+                                <img style="width: 80px; margin-top: 35px"
+                                    src="../../../assets/img/icon-upload-image.svg">
+                                <p>Vendor Type Image</p>
+                            </div>
+                            <div class="images-child" ng-if="addEdit.image_source">
+                                <img class="img-responsive" class="preview-img" ng-src="{{addEdit.image_source}}">
+                            </div>
+                            <div class="images-child" ng-if="addEdit.merchantTypes.image && !addEdit.image_source">
+                                <img class="preview-img" ng-src="{{addEdit.merchantTypes.image}}">
+                            </div>
+                        </div>
+                    </div>
+                    <span> <small>(Width: 330px , Height: 165px)</small></span>
+                </label>
+                <input id="upload" onchange="angular.element(this).scope().showCategoryImagePreview(this);"
+                    ng-file-select="addEdit.uploadImage();" accept="image/*" class="file-upload__input image-button"
+                    type="file" name="file-upload">
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <input type="text" class="form-control" id="name" name="name" placeholder="Vendor Type"
+                            ng-model="addEdit.merchantTypes.name" maxlength="30" minlength="3" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <input type="number" class="form-control" id="order" name="name" placeholder="Display Order"
+                               ng-model="addEdit.merchantTypes.order" required>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <label for="isPreparationTimeRequire">Is Preparation Time Require</label>
+                        <input type="checkbox" class="form-control time-required" id="isPreparationTimeRequire"
+                            name="name" ng-model="addEdit.merchantTypes.isPreparationTimeRequire" value="true">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <label for="isAllergic">Is Allergic</label>
+                        <input type="checkbox" class="form-control time-required" id="isAllergic" name="name"
+                            ng-model="addEdit.merchantTypes.isAllergic" value="true">
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary save-btn">Save</button>
+            </div>
+
+        </form>
+    </div>
+
+</div>

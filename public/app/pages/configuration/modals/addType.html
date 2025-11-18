@@ -1,0 +1,26 @@
+<div class="row">
+    <div class="modal-content">
+        <form class="form-horizontal" enctype="multipart/form-data" name="addEditType" ng-submit="addEdit.addTypePopup(addEdit.identityType);" >
+            <div class="modal-header">
+                <button type="button" class="close" ng-click="$dismiss()" aria-label="Close">
+                    <em class="ion-ios-close-empty sn-link-close"></em>
+                </button>
+                <h4 class="modal-title">Add Identity Type</h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <input type="text" class="form-control" id="reason" name="reason" placeholder="Add Identity Type"
+                               ng-model="addEdit.identityType.name" required>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="modal-footer">
+                <button ng-disabled="addEditType.$invalid" type="submit" class="btn btn-primary save-btn">Save</button>
+            </div>
+
+        </form>
+    </div>
+
+</div>

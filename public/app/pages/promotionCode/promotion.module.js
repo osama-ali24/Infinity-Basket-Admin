@@ -1,0 +1,65 @@
+/**
+ * Created by Mushahid on 3/29/2018.
+ */
+(function () {
+    'use strict';
+
+    angular.module('adminPromoCode', []).config(routeConfig);
+
+    /** @ngInject */
+    function routeConfig($stateProvider, $urlRouterProvider) {
+
+        function authentication(GlobalServices, $q, localStorageService, $state) {
+            var d = $q.defer();
+            var checkUser = localStorageService.get("user");
+            if (checkUser !== null) {
+                d.resolve(checkUser);
+            } else {
+                GlobalServices.currentUser().then(function (data) {
+                    if (data.success === 0) {
+                        $state.go('login');
+                    } else {
+                        localStorageService.set('user', data.data);
+                        d.resolve(data.user);
+                    }
+                });
+            }
+            return d.promise;
+        }
+
+        function getCityMerchant(promotionServices, $q, localStorageService, $state) {
+            var d = $q.defer();
+            var checkUser = localStorageService.get("user");
+            if (checkUser !== null) {
+                promotionServices.getAllCitiesMerchants().then(function (res) {
+                    if (res.success == "1") {
+                        d.resolve(res.data);
+                    }
+                });
+            } else {
+                d.resolve(checkUser);
+
+            }
+            return d.promise;
+        }
+
+        $stateProvider
+            .state('adminPromoCode', {
+                url: '/promocode',
+                templateUrl: '../app/pages/promotionCode/promotionListing.html',
+                controller: 'adminPromotionCodeController',
+                controllerAs: "ctg",
+                title: 'Promocode',
+                sidebarMeta: {
+                    icon: 'fa fa-shopping-cart',
+                    order: 14,
+                    imgIcon: '../assets/img/icon-promocodes.svg'
+                },
+                resolve: {
+                    $user: authentication,
+                    $getCityMerchant: getCityMerchant
+                },
+            });
+    }
+
+})();

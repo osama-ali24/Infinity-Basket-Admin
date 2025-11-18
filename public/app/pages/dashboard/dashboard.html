@@ -1,0 +1,145 @@
+<div class="row">
+    <div class="col-lg-12 col-md-12 col-sm-12" ba-panel ba-panel-title="Analytics " ba-panel-class="medium-panel admin-side">
+
+        <div class="">
+            <div class=" mainDashLeaftlet">
+
+                <a class="col-sm-4 mainDashLeaftlet" href="/users">
+                    <div class="dashbox panel admin-side panel-default">
+                        <div class="panel-body">
+                            <div class="col-sm-3 faIconCustom">
+                                <span class="fa ion-person-stalker fa-3x"></span>
+                            </div>
+                            <div class="col-sm-9 Data">
+                                <h1> {{analytics.users ||0}}</h1>
+                                <h4>Total Users</h4>
+                            </div>
+
+                        </div>
+                    </div>
+                </a>
+
+                <a class="col-sm-4 mainDashLeaftlet" href="/sp/new-requests">
+                    <div class="dashbox panel admin-side panel-default">
+                        <div class="panel-body">
+                            <div class="col-sm-3 faIconCustom">
+                                <span class="fa fa-truck fa-3x"></span>
+                            </div>
+                            <div class="col-sm-9 Data">
+                                <h1> {{analytics.drivers || 0}}</h1>
+                                <h4>Total Drivers</h4>
+                            </div>
+
+                        </div>
+                    </div>
+                </a>
+
+                <a class="col-sm-4 mainDashLeaftlet" href="/vendors/listing">
+                    <div class="dashbox panel admin-side panel-default">
+                        <div class="panel-body">
+                            <div class="col-sm-3 faIconCustom">
+                                <i class="fa fa-users fa-3x"></i>
+                            </div>
+                            <div class="col-sm-9 Data">
+                                <h1> {{analytics.totalMerchants ||0}}</h1>
+                                <h4>Total Vendors</h4>
+                            </div>
+
+                        </div>
+                    </div>
+                </a>
+
+                <a class="col-sm-4 dashAnalyticsContainer" href="/orders/complete-orders">
+                    <div class="dashbox panel admin-side panel-default">
+                        <div class="panel-body">
+                            <div class="col-sm-3 faIconCustom">
+                                <i class="fa fa-check-square-o fa-3x"></i>
+                            </div>
+                            <div class="col-sm-9 Data">
+                                <h1> {{analytics.jobsCompleted || 0}}</h1>
+                                <h4>Completed Orders</h4>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <a class="col-sm-4 mainDashLeaftlet" href="/orders/assigned-orders">
+                    <div class="dashbox panel admin-side panel-default">
+                        <div class="panel-body">
+                            <div class="col-sm-3 faIconCustom">
+                                <i class="fa fa-bars fa-3x"></i>
+                            </div>
+                            <div class="col-sm-9 Data">
+                                <h1> {{analytics.jobs || 0}}</h1>
+                                <h4>Total Orders</h4>
+                            </div>
+
+                        </div>
+                    </div>
+                </a>
+
+                <div class="col-sm-4 mainDashLeaftlet">
+                    <div class="dashbox panel admin-side panel-default">
+                        <div class="panel-body">
+                            <div class="col-sm-3 faIconCustom">
+                                <i class="fa fa-2x">RS</i>
+                            </div>
+                            <div class="col-sm-9 Data">
+                                <h1>{{(analytics.totalAmount | number:2) || 0}}</h1>
+                                <h4>Total Amount</h4>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-4 mainDashLeaftlet">
+                    <div class="dashbox panel admin-side panel-default">
+                        <div class="panel-body">
+                            <div class="col-sm-3 faIconCustom">
+                                <i class="fa fa-2x">RS</i>
+                            </div>
+                            <div class="col-sm-9 Data">
+                                <h1>{{(analytics.appEarnings | number:2) || 0}}</h1>
+                                <h4>Total OnDemand Delivery Earning</h4>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-4 mainDashLeaftlet">
+                    <div class="dashbox panel admin-side panel-default">
+                        <div class="panel-body">
+                            <div class="col-sm-3 faIconCustom">
+                                <i class="fa fa-2x">RS</i>
+                            </div>
+                            <div class="col-sm-9 Data">
+                                <h1>{{(analytics.driverEarnings | number:2) || 0}}</h1>
+                                <h4>Total Drivers Earning</h4>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-4 mainDashLeaftlet">
+                    <div class="dashbox panel admin-side panel-default">
+                        <div class="panel-body">
+                            <div class="col-sm-3 faIconCustom">
+                                <i class="fa fa-2x">RS</i>
+                            </div>
+                            <div class="col-sm-9 Data">
+                                <h1>{{(analytics.merchantEarnings | number:2) || 0}}</h1>
+                                <h4>Total Vendors Earning</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div badge-count-socket=""></div>

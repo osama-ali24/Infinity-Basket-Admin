@@ -1,0 +1,371 @@
+<div class="widgets">
+    <div class="row">
+        <div class="col-md-12" id="printSectionId">
+            <div ba-panel ba-panel-title="Order Details" ba-panel-class="with-scroll" ng-init="ctg.viewOrder()">
+                <div class="col-md-12">
+                    <span class="buttons order-buttons top" ng-if="(ctg.order.status === 13 && ctg.order.spId == null && ctg.order.isOrderAccepted && ctg.order.type == 1) || (ctg.order.status === 13 && ctg.order.spId == null && ctg.order.type == 2) || ctg.order.status === 9">
+                        <a class="ordersBtn blue pull-right" ng-click="ctg.assignToRider(ctg.order)">Assign to
+                            Driver</a>
+                    </span>
+                    <span class="buttons order-buttons top" style="margin-right: 20px;">
+                        <a class="ordersBtn blue pull-right" ng-click="ctg.printToCart()">Print
+                            Order</a>
+                    </span>
+
+                    <span class="buttons order-buttons top" style="margin-right: 20px;" ng-if="ctg.order.status === 13 || ctg.order.status === 1 || ctg.order.status === 2 || ctg.order.status === 3">
+                        <a class="ordersBtn blue pull-right" ng-click="ctg.adminCancelOrder()">Cancel
+                            Order</a>
+                    </span>
+                </div>
+                <div class="col-md-9 left-order">
+                    <div class="horizontal-scroll">
+                        <div class="order-info">
+                            <table class="table table-custom">
+                                <thead>
+                                    <tr>
+                                        <th colspan="4" class="text-center-popup padding-top-fix">
+                                            <span class="table-heading">Order Details</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="col-sm-4 col-heading">Order Id</td>
+                                        <td class="text-right">{{ ctg.order.orderId }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-sm-4 col-heading">Order Date</td>
+                                        <td class="text-right direction-ltr">{{ctg.order.orderDateTime}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-sm-4 col-heading">Order Type</td>
+                                        <td class="text-right direction-ltr">
+                                            {{ctg.order.type == 2 ? 'Custom' : 'Vendor'}}
+                                        </td>
+                                    </tr>
+                                    <!-- <tr>
+                                        <td class="col-sm-4 col-heading">Payment Method</td>
+                                        <td class="text-right">Credit Card</td>
+                                    </tr> -->
+                                    <tr ng-if="ctg.order.type == 2">
+                                        <td class="col-sm-4 col-heading">Pickup Address</td>
+                                        <td class="text-right">{{ctg.order.pickUpAddress.address || "N/A"}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-sm-4 col-heading">Delivery Address</td>
+                                        <td class="text-right">{{ctg.order.deliveryAddress || "N/A"}}</td>
+                                    </tr>
+                                    <tr ng-if="ctg.order.type == 2">
+                                        <td class="col-sm-4 col-heading">Special Instructions</td>
+                                        <td class="text-right">{{ctg.order.orderNote || "N/A"}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-sm-4 col-heading">Payment Method</td>
+                                        <td class="text-right direction-ltr">{{ctg.order.paymentMethod == 1 ? 'Cash' : 'Card'}}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-sm-4 col-heading">Change Required</td>
+                                        <td class="text-right direction-ltr">{{ctg.order.isChangeRequired ? 'Yes' : 'No'}}
+                                        </td>
+                                    </tr>
+                                    <tr ng-if="ctg.order.isChangeRequired">
+                                        <td class="col-sm-4 col-heading">Change Type</td>
+                                        <td class="text-right direction-ltr">{{ctg.order.changeType == 1 ? '1000' : '5000'}}
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="table-order-invoice" ng-if="ctg.order.type == 1">
+                            <div ng-if="ctg.order.merchant.length > 0" ng-repeat="merchant in ctg.order.merchant">
+                                <div class="order-info margin-top-40">
+                                    <div class="table-title">
+                                        <div class="text-center-popup text-align-left padding-top-fix">
+                                            <span class="table-heading">{{merchant.name || "Name: N/A"}}</span>
+                                            <!-- <div class="stars-wrapper" ng-repeat="rating in ratingMerchant" ng-if="ctg.order.isRatedByUser">
+                                                <div star-rating rating-value="rating.current" max="rating.max"></div>
+                                            </div> -->
+                                        </div>
+                                    </div>
+                                    <table class="table table-custom">
+                                        <tbody>
+                                            <tr>
+                                                <td class="col-sm-3 col-heading"><img class="order-img" src="{{merchant.profileImage || 'https://runnahs.s3.ap-southeast-1.amazonaws.com/general/1000X1000/1530015295021-profile-avatar-sample.png'}}" alt="{{merchant.name || 'Vendor name'}}">
+                                                </td>
+                                                <td class="col-sm-9">
+                                                    <!-- <div class="div-tr">{{merchant.name || "Name: N/A"}}</div> -->
+                                                    <div class="div-tr">Phone : {{merchant.phoneNumber || "N/A"}}</div>
+                                                    <div class="div-tr">Email : {{merchant.email || "N/A"}}</div>
+                                                    <div class="stars-wrapper" ng-repeat="rating in ratings" ng-if="ctg.order.isRatedByUser">
+                                                        <div star-rating rating-value="rating.current" max="rating.max"></div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <table class="table table-custom" ng-if="ctg.order.products.length > 0">
+                                    <thead>
+                                        <tr>
+                                            <th colspan="6" class="text-center-popup">
+                                                <span class="table-heading">Product Details</span>
+                                            </th>
+                                        </tr>
+                                        <tr class="black-muted-bg" style="background: transparent">
+                                            <th>Name</th>
+                                            <th>Image</th>
+                                            <th>Qty</th>
+                                            <th>Price</th>
+                                            <th>Discounted</th>
+                                            <th>Promotional</th>
+                                            <th>Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="product in ctg.order.products" ng-if="product.merchantId === merchant.merchantId">
+                                            <td>
+                                                <div>
+                                                    <div>
+                                                        <div>
+                                                            <div>
+                                                                <span>{{product.name || "N/A"}}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div ng-repeat="sideOption in product.sideOptions">
+                                                        <div class="all-addons">
+                                                            <div class="col-heading pull-left margin-right-5">
+                                                                {{sideOption.title}}:
+                                                            </div>
+                                                            <div class="addon-inline" ng-repeat="addon in sideOption.options">
+                                                                <span>{{addon.option}} - RS {{addon.price}}</span><span ng-if='!$last'>,</span></div>
+                                                        </div>
+                                                    </div>
+                                                    <div ng-if="product.instructions">
+                                                        <div class="col-heading pull-left margin-right-5">Instruction:
+                                                        </div>
+                                                        <div>{{product.instructions}}</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td><img class="category-img" src="{{product.image || 'https://runnahs.s3.ap-southeast-1.amazonaws.com/general/1000X1000/1530015295021-profile-avatar-sample.png'}}" alt="{{product.name}}"></td>
+                                            <td>{{product.quantity || 0}}</td>
+                                            <td>RS{{(product.price | number:2) || 0}}</td>
+                                            <td>RS{{(product.discountedPrice | number:2) || 0}}</td>
+                                            <td>RS{{(product.promotionalPrice | number:2) || 0}}</td>
+                                            <td>RS{{(product.productTotal | number:2) || 0}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- <div class="table-order-invoice" ng-if="ctg.order.type == 2">
+                            <table class="table table-custom">
+                                <thead>
+                                    <tr>
+                                        <th colspan="6" class="text-center-popup">
+                                            <span class="table-heading">Item Details</span>
+                                        </th>
+                                    </tr>
+                                    <tr class="black-muted-bg" style="background: transparent">
+                                        <th>Name</th>
+                                        <th>Image</th>
+                                        <th>Fragile</th>
+                                        <th>Package Size</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-if="ctg.order.items.length > 0" ng-repeat="item in ctg.order.items">
+                                        <td>
+                                            <div>
+                                                <div>
+                                                    <div>
+                                                        <div>
+                                                            <span>{{item.name || "N/A"}}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><img class="category-img" src="{{item.image || 'https://runnahs.s3.ap-southeast-1.amazonaws.com/general/1000X1000/1530015295021-profile-avatar-sample.png'}}" alt="{{item.name}}"></td>
+                                        <td>{{ctg.order.isPickUpFargile ? 'Yes' : 'No'}}</td>
+                                        <td>{{(ctg.order.packageSizeId.name) || "N/A"}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div> -->
+
+                        <div class="order-info">
+                            <table class="table table-custom">
+                                <thead>
+                                    <tr>
+                                        <th colspan="2" class="text-center-popup">
+                                            <span class="table-heading">Price Details</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-if="ctg.order.type === 1">
+                                        <td class="col-sm-4 col-heading">Order Price</td>
+                                        <td class="text-right">RS{{(ctg.order.orderAmount | number:2) || 0}}</td>
+                                    </tr>
+                                    <tr ng-if="ctg.order.isDeliveryFree === true">
+                                        <td class="col-sm-4 col-heading direction-ltr">Delivery Charge</td>
+                                        <td class="text-right">Free</td>
+                                    </tr>
+                                    <tr ng-if="ctg.order.type === 1">
+                                        <td class="col-sm-4 col-heading direction-ltr">Delivery Charges to Driver</td>
+                                        <td class="text-right">RS{{(ctg.order.deliveryAmount | number:2) || 0}}</td>
+                                    </tr>
+                                    <!-- <tr>
+                                        <td class="col-sm-4 col-heading direction-ltr">Driver Tip Amount</td>
+                                        <td class="text-right">RS{{(ctg.order.driverTipAmount | number:2) || 0}}</td>
+                                    </tr> -->
+                                    <tr ng-if="ctg.order.type === 1">
+                                        <td class="col-sm-4 col-heading direction-ltr">Infinity Delivery Earning</td>
+                                        <td class="text-right">
+                                            RS{{(ctg.order.deliveryAppChargesAmount | number:2) || 0}}
+                                        </td>
+                                    </tr>
+                                    <tr ng-if="ctg.order.type === 1">
+                                        <td class="col-sm-4 col-heading">Infinity Charges</td>
+                                        <td class="text-right">– RS{{(ctg.order.appChargesAmount | number:2) || 0}}
+                                        </td>
+                                    </tr>
+                                    <tr ng-if="ctg.order.type === 2">
+                                        <td class="col-sm-4 col-heading">Delivery Charges</td>
+                                        <td class="text-right">RS{{(ctg.order.deliveryAmount | number:2) || 0}}
+                                        </td>
+                                    </tr>
+                                    <tr ng-if="ctg.order.type === 2">
+                                        <td class="col-sm-4 col-heading">Distance</td>
+                                        <td class="text-right">{{(ctg.order.distance | number:2) || 0}} Km</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-sm-4 col-heading">Discount</td>
+                                        <td class="text-right">– RS{{(ctg.order.promoCodeDiscount | number:2) || '0.00'}}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-sm-4 col-heading">Total Amount</td>
+                                        <td class="text-right bold-color">
+                                            RS{{(ctg.order.totalAmount | number:2) || 0}}
+                                        </td>
+                                    </tr>
+                                    <tr ng-if="ctg.order.products[0] && ctg.order.products[0].rejectionReason">
+                                        <td class="col-sm-4 col-heading">Rejection Reason</td>
+                                        <td class="text-right bold-color">
+                                            {{(ctg.order.products[0].rejectionReason || 'N/A'}}
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="order-info" ng-if="ctg.order.isRatedByUser">
+                            <table class="table table-custom">
+                                <thead>
+                                    <tr>
+                                        <th colspan="2" class="text-center-popup">
+                                            <span class="table-heading">Order Feedback</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="2">
+                                            <p>{{(ctg.rating[0].feedback || 'N/A')}}</p>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 right-order">
+                    <div class="horizontal-scroll">
+                        <div class="order-info">
+                            <table class="table table-custom">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center-popup text-align-left padding-top-fix">
+                                            <span class="table-heading">Status</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <div class="order-right-wrap">
+                                        <div class="col-sm-4 col-heading">Order Status</div>
+                                        <div class="col-sm-8 text-right">{{ctg.order.statusText || "N/A"}}</div>
+                                    </div>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="order-info margin-top-110">
+                            <div class="table-title">
+                                <div class="text-center-popup text-align-left padding-top-fix">
+                                    <span class="table-heading">Driver Info</span>
+                                    <div class="stars-wrapper" ng-repeat="rating in ratings" ng-if="ctg.order.isRatedByUser">
+                                        <div star-rating rating-value="rating.current" max="rating.max"></div>
+                                        <span style="margin-bottom: 10px;">Feedback: {{rating.feedback}}</span>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <table class="table table-custom">
+                                <tbody>
+                                    <tr>
+                                        <td class="col-sm-3 col-heading"><img class="order-img" src="{{ctg.order.rider.profileImage || 'https://runnahs.s3.ap-southeast-1.amazonaws.com/general/1000X1000/1530015295021-profile-avatar-sample.png'}}" alt="{{ctg.order.rider.name || 'Rider name'}}">
+                                        </td>
+                                        <td class="col-sm-9">
+                                            <div class="div-tr">{{ctg.order.rider.name || "Name: N/A"}}</div>
+                                            <div class="div-tr">{{ctg.order.rider.phoneNumber || "Phone: N/A"}}</div>
+                                            <div class="div-tr">{{ctg.order.rider.email || "Email: N/A"}}</div>
+                                        </td>
+                                    </tr>
+                                    <tr ng-if="ctg.order.receiptURL">
+                                        <td colspan="2">
+                                            <div style="display: flex; flex-direction: column;">
+                                                <span style="margin-bottom: 10px;">Delivery Image</span>
+                                                <a style="cursor: pointer;" ng-click="ctg.displayImagePopup(ctg.order.receiptURL)">
+                                                    <img class="category-img" src="{{ctg.order.receiptURL}}" alt="{{ctg.order.rider.name || 'Delivery Image'}}">
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="order-info">
+                            <div class="table-title">
+                                <div class="text-center-popup text-align-left padding-top-fix">
+                                    <span class="table-heading">Customer Info</span>
+                                </div>
+                            </div>
+                            <table class="table table-custom">
+                                <tbody>
+                                    <tr>
+                                        <td class="col-sm-3 col-heading"><img class="order-img" src="{{ctg.order.user.profileImage || 'https://runnahs.s3.ap-southeast-1.amazonaws.com/general/1000X1000/1530015295021-profile-avatar-sample.png'}}" alt="{{ctg.order.user.name || 'User Name'}}">
+                                        </td>
+                                        <td class="col-sm-9">
+                                            <div class="div-tr">{{ctg.order.user.name || 'Name: N/A'}}</div>
+                                            <div class="div-tr">{{ctg.order.user.phoneNumber || 'Phone: N/A'}}</div>
+                                            <div class="div-tr">{{ctg.order.user.email || 'Email: N/A'}}</div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div badge-count-socket=""></div>

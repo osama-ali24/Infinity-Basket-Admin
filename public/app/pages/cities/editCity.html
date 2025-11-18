@@ -1,0 +1,40 @@
+<div class="widgets" ng-init="ctg.viewCity()">
+    <div class="row">
+        <div class="col-md-12">
+            <div ba-panel ba-panel-title="City Detail" class="merchant-setting">
+                <form name="settingForm" enctype="multipart/form-data" ng-submit="ctg.editCity(ctg.item)">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="layout-fields settings-map">
+                                <div class="pac-card" id="pac-card" ng-init="ctg.initMap()">
+                                    <md-input-container class="material-margin-15">
+                                        <label>Search location on map</label>
+                                        <div id="pac-container">
+                                            <input id="pac-input" type="text" ng-model="ctg.item.address" required
+                                                   placeholder="Search location on map">
+                                            <div ng-messages="settingForm.$error.required">
+                                                <p class="error" ng-message="required">This field is required</p>
+                                            </div>
+                                        </div>
+                                    </md-input-container>
+                                    <md-input-container class="material-margin-15">
+                                        <label>Region Name</label>
+                                        <input type="text" ng-model="ctg.item.regionName" required>
+                                        <div ng-messages="settingForm.$error.required">
+                                            <p class="error" ng-message="required">This field is required</p>
+                                        </div>
+                                    </md-input-container>
+                                </div>
+                                <div class="map_canvas" id="map"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--<div class="buttons page-top-btn settingBtn">
+                        <button formnovalidate ng-disabled="settingForm.$invalid" type="submit" class="btn popupBtn detailsBtn topBtn">Save</button>
+                    </div>-->
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div badge-count-socket=""></div>

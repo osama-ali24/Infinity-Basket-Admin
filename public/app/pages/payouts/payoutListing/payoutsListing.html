@@ -1,0 +1,88 @@
+<div class="row">
+    <div class="col-lg-12 col-md-12 col-sm-12" ba-panel ba-panel-title="Payouts" ba-panel-class="with-scroll">
+        <table class="table table-hover table-custom" st-table="listing.users" st-pipe="listing.getUsers">
+            <thead>
+                <tr>
+                    <th>
+                        <div class="form-group searchText" style="width: 500px !important;">
+                            <div class="disp-flex">
+                                <!-- year -->
+                                <div>
+                                    <span style="float: left;line-height: 30px;">Select Year:</span>
+                                    <div class="year-dd">
+
+                                        <select class="form-control" ng-change="listing.getWeeks()" ng-model="listing.selectedYear">
+                                            <option ng-repeat="year in listing.yearList" ng-value="{{year}}">{{year}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- weeks -->
+                                <div>
+                                    <span style="float: left;line-height: 30px;">Select Week:</span>
+
+                                    <div class="week-dd" ng-if="listing.status == 'merchant'">
+                                        <!-- <select class="form-control" id="sel1" st-search="" ng-model="listing.selectedWeek">
+                                            <option ng-repeat="day in listing.weekList" ng-value="{{day.weekNumber}}">{{day.date}}</option>
+                                        </select> -->
+                                        <select class="form-control" id="sel1" st-search="" ng-options="day.date for day in listing.weekList track by day.weekNumber" ng-model="listing.selectedWeek">
+                                            <!-- <option value="" disabled selected>Select Week</option> -->
+                                        </select>
+                                    </div>
+
+                                    <div class="week-dd" ng-if="listing.status == 'sp'">
+                                        <select class="form-control" id="sel2" st-search="" ng-options="day.date for day in listing.weekList track by day.weekNumber" ng-model="listing.selectedWeek">
+                                            <!-- <option value="" disabled selected>Select Week</option> -->
+                                        </select>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </th>
+                </tr>
+                <tr class="black-muted-bg sortable">
+                    <th class="table-id">#</th>
+                    <th ng-if="listing.status == 'merchant'">Vendor</th>
+                    <th ng-if="listing.status == 'sp'">Driver</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Earnings</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="item in listing.users track by $index">
+                    <td class="table-id">{{$index + 1}}</td>
+                    <td>{{item.accountDetail.name || 'N/A'}}</td>
+                    <td>{{item.email || 'N/A'}}</td>
+                    <td>{{item.accountDetail.phoneNumber || 'N/A'}}</td>
+
+                    <td>RS{{(item.payable | number:2) || '0'}}</td>
+
+                    <td ng-if="listing.status == 'merchant'">{{'Paid'}}</td>
+                    <td ng-if="listing.status == 'sp'">{{(item.transactionDetail.status ? 'Paid' : 'Pending')}}</td>
+                    <td class="action-td">
+                        <span class="buttons">
+                            <a class="btn btn-primary detailsBtn save-btn" ng-click="listing.goToPayoutDetail(item)">Details</a>
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+            <tbody>
+                <tr>
+                    <td ng-show="listing.noUserFound" class="text-center" colspan="9"> No data found. </td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="7" class="text-center">
+                        <div st-pagination="" st-items-by-page="listing.itemsPerPage"></div>
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>

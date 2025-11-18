@@ -1,0 +1,48 @@
+<ba-sidebar></ba-sidebar>
+<div class="row">
+    <div class="col-lg-12 col-md-12 col-sm-12"
+         ba-panel ba-panel-title="Completed Orders" ba-panel-class="with-scroll">
+        <table class="table table-hover table-custom" st-table="listing.orders" st-pipe="listing.getOrders">
+            <thead>
+            <!-- <tr>
+                <th>
+                    <input st-search="" ng-model="listing.search" placeholder="Search" class="input-sm form-control searchText" type="search" maxlength="20"/>
+                </th>
+            </tr> -->
+            <tr class="black-muted-bg sortable">
+                <th class="table-id">#</th>
+                <th>Order Id</th>
+                <th>Order Type</th>
+                <th>Order Date</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr ng-repeat="item in listing.orders track by $index">
+                <td class="table-id">{{$index + 1}}</td>
+                <td>{{item.orderId || 'N/A'}}</td>
+                <td>{{(item.type === 1) ? 'Vendor' : 'Custom'}}</td>
+                <td>{{item.orderDateTime * 1000 | date: 'MMM d, y'}}</td>
+                <td class="action-td">
+                    <span class="buttons">
+                        <a class="btn btn-primary detailsBtn gray" href="/order/{{item._id}}"> Details</a>
+                    </span>
+                </td>
+            </tr>
+            </tbody>
+            <tbody>
+            <tr>
+                <td ng-show="listing.noUserFound" class="text-center" colspan="7"> No data found. </td>
+            </tr>
+            </tbody>
+            <tfoot>
+            <tr>
+                <td colspan="7" class="text-center">
+                    <div st-pagination="" st-items-by-page="listing.itemsPerPage"></div>
+                </td>
+            </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+<div badge-count-socket=""></div>
